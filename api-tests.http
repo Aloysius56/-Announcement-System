@@ -1,0 +1,351 @@
+### UnivConnect API — REST Client file
+### Install extension: humao.rest-client
+### Usage: Click "Send Request" above each block
+
+@baseUrl = http://localhost:5000/api
+@token = PASTE_YOUR_JWT_TOKEN_HERE
+
+### ========== AUTH ==========
+
+### Login as Admin
+# @name loginAdmin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@university.edu",
+  "password": "admin123"
+}
+
+###
+
+### Login as Student
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "student@university.edu",
+  "password": "student123"
+}
+
+###
+
+### Login as Mentor
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "mentor@university.edu",
+  "password": "mentor123"
+}
+
+###
+
+### Login as Parent
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "parent@university.edu",
+  "password": "parent123"
+}
+
+###
+
+### Get Current User
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+###
+
+### ========== EVENTS ==========
+
+### Get All Events
+GET {{baseUrl}}/events?page=1&limit=10
+Authorization: Bearer {{token}}
+
+###
+
+### Get Events - Filter by Department
+GET {{baseUrl}}/events?department=Computer Science&type=workshop
+Authorization: Bearer {{token}}
+
+###
+
+### Create Event (Admin/Mentor)
+POST {{baseUrl}}/events
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "AI Workshop 2025",
+  "description": "Hands-on session on machine learning concepts",
+  "department": "Computer Science",
+  "date": "2025-12-15T10:00:00Z",
+  "venue": "Computer Lab - Block C",
+  "organizer": "Prof. Ramesh",
+  "type": "workshop",
+  "registrationLink": "https://forms.google.com/example",
+  "maxParticipants": 60
+}
+
+###
+
+### Get Single Event
+GET {{baseUrl}}/events/PASTE_EVENT_ID
+Authorization: Bearer {{token}}
+
+###
+
+### ========== NOTIFICATIONS ==========
+
+### Get My Notifications
+GET {{baseUrl}}/notifications?page=1&limit=20
+Authorization: Bearer {{token}}
+
+###
+
+### Get Unread Only
+GET {{baseUrl}}/notifications?unreadOnly=true
+Authorization: Bearer {{token}}
+
+###
+
+### Send Notification to All (Admin)
+POST {{baseUrl}}/notifications
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "🚨 Emergency Notice",
+  "message": "Campus will be closed tomorrow due to maintenance work.",
+  "type": "emergency",
+  "priority": "urgent",
+  "recipientRole": "all"
+}
+
+###
+
+### Send Notification to Students Only
+POST {{baseUrl}}/notifications
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Exam Timetable Released",
+  "message": "The end semester examination timetable has been published. Check the portal.",
+  "type": "announcement",
+  "priority": "high",
+  "recipientRole": "student"
+}
+
+###
+
+### Mark All Notifications as Read
+PUT {{baseUrl}}/notifications/read-all
+Authorization: Bearer {{token}}
+
+###
+
+### ========== ATTENDANCE ==========
+
+### Update Attendance (Mentor)
+POST {{baseUrl}}/attendance/update
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "studentId": "PASTE_STUDENT_MONGODB_ID",
+  "subject": "Data Structures",
+  "date": "2025-10-20",
+  "status": "present",
+  "department": "Computer Science",
+  "semester": "Sem 5",
+  "academicYear": "2025"
+}
+
+###
+
+### Get Student Attendance
+GET {{baseUrl}}/attendance/student/PASTE_STUDENT_ID
+Authorization: Bearer {{token}}
+
+###
+
+### Get All Students' Attendance (Mentor)
+GET {{baseUrl}}/attendance/mentor
+Authorization: Bearer {{token}}
+
+###
+
+### Send Manual Alert to Parent
+POST {{baseUrl}}/attendance/alert
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "studentId": "PASTE_STUDENT_ID",
+  "subject": "Mathematics",
+  "percentage": 62
+}
+
+###
+
+### ========== RESULTS ==========
+
+### Publish Result (Admin)
+POST {{baseUrl}}/results/publish
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "studentId": "PASTE_STUDENT_MONGODB_ID",
+  "semester": "Semester 5",
+  "academicYear": "2024-2025",
+  "examType": "final",
+  "subjects": [
+    {
+      "subject": "Data Structures",
+      "subjectCode": "CS301",
+      "totalMarks": 88,
+      "maxMarks": 100,
+      "grade": "A",
+      "gradePoint": 9,
+      "status": "pass"
+    },
+    {
+      "subject": "Computer Networks",
+      "subjectCode": "CS302",
+      "totalMarks": 74,
+      "maxMarks": 100,
+      "grade": "B+",
+      "gradePoint": 8,
+      "status": "pass"
+    },
+    {
+      "subject": "Operating Systems",
+      "subjectCode": "CS303",
+      "totalMarks": 91,
+      "maxMarks": 100,
+      "grade": "O",
+      "gradePoint": 10,
+      "status": "pass"
+    }
+  ],
+  "remarks": "Excellent performance"
+}
+
+###
+
+### Get Student Results
+GET {{baseUrl}}/results/student/PASTE_STUDENT_ID
+Authorization: Bearer {{token}}
+
+###
+
+### Get All Results (Admin)
+GET {{baseUrl}}/results?page=1&limit=10
+Authorization: Bearer {{token}}
+
+###
+
+### ========== ANNOUNCEMENTS ==========
+
+### Get All Announcements
+GET {{baseUrl}}/announcements
+Authorization: Bearer {{token}}
+
+###
+
+### Create Announcement (Admin)
+POST {{baseUrl}}/announcements
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Fee Payment Deadline Extended",
+  "description": "The deadline for semester fee payment has been extended to November 30th. Students who have not paid are requested to do so immediately to avoid late fine.",
+  "category": "administrative",
+  "priority": "high",
+  "targetRoles": ["student", "parent"]
+}
+
+###
+
+### Create Urgent Announcement
+POST {{baseUrl}}/announcements
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "⚠️ URGENT: Campus Closure",
+  "description": "Due to heavy rainfall warning, the campus will be closed on November 5th. All exams scheduled for that day are postponed. New schedule will be announced shortly.",
+  "category": "urgent",
+  "priority": "urgent",
+  "targetRoles": ["all"]
+}
+
+###
+
+### ========== DASHBOARD ==========
+
+### Admin Dashboard Stats
+GET {{baseUrl}}/dashboard/admin
+Authorization: Bearer {{token}}
+
+###
+
+### Student Dashboard
+GET {{baseUrl}}/dashboard/student
+Authorization: Bearer {{token}}
+
+###
+
+### Parent Dashboard
+GET {{baseUrl}}/dashboard/parent
+Authorization: Bearer {{token}}
+
+###
+
+### Mentor Dashboard
+GET {{baseUrl}}/dashboard/mentor
+Authorization: Bearer {{token}}
+
+###
+
+### ========== USERS (ADMIN) ==========
+
+### Get All Users
+GET {{baseUrl}}/users?page=1&limit=15
+Authorization: Bearer {{token}}
+
+###
+
+### Filter Users by Role
+GET {{baseUrl}}/users?role=student&department=Computer Science
+Authorization: Bearer {{token}}
+
+###
+
+### Create New User (Admin)
+POST {{baseUrl}}/users/create
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "New Test Student",
+  "email": "teststu2025@university.edu",
+  "role": "student",
+  "department": "Computer Science",
+  "phone": "+91 9876543210",
+  "rollNumber": "22CS999",
+  "year": 2,
+  "section": "A"
+}
+
+###
+
+### Health Check
+GET {{baseUrl}}/health
+
+###
